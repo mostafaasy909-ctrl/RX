@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Rx Clinical Agent" />
-  <title>Rx Clinical AI Agent — قارئ الروشتات وقاعدة الأدوية المصرية</title>
+  <title>Rx Clinical AI Agent — Fast Prescription Reader &amp; Egyptian Drug Database</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -17,20 +17,16 @@
       --surface: #f8fafc;
     }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
       padding-bottom: 84px;
     }
-    .ltr {
-      direction: ltr;
+    .rtl-inline {
+      direction: rtl;
       unicode-bidi: isolate;
       display: inline-block;
-    }
-    .ltr-block {
-      direction: ltr;
-      text-align: left;
     }
     .card-shadow {
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
@@ -63,12 +59,12 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base font-bold leading-tight truncate">Rx Clinical AI Agent</h1>
-          <p id="headerStatusSub" class="text-[11px] text-teal-100/90 truncate">قارئ الروشتات السريع + قاعدة الأدوية المصرية</p>
+          <p id="headerStatusSub" class="text-[11px] text-teal-100/90 truncate">Fast Prescription Reader &amp; Egyptian Drug Database</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <span id="dbCountBadge" class="text-[11px] font-semibold bg-white/15 border border-white/20 px-2.5 py-1 rounded-full ltr">5 Drugs</span>
-        <button id="btnLockNow" type="button" title="قفل التطبيق" class="hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+        <span id="dbCountBadge" class="text-[11px] font-semibold bg-white/15 border border-white/20 px-2.5 py-1 rounded-full">5 Drugs</span>
+        <button id="btnLockNow" type="button" title="Lock App" class="hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
       </div>
@@ -81,17 +77,17 @@
     <!-- ==================== TAB 1: RX SCANNER ==================== -->
     <section id="view-scanner" class="space-y-4 fade-in">
 
-      <!-- API Key Alert Banner (shown only if no API key & direct mode) -->
+      <!-- API Key Alert Banner -->
       <div id="apiKeyBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-start justify-between gap-3">
         <div class="flex items-start gap-2.5">
           <i data-lucide="key-round" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
           <div class="text-sm text-amber-900">
-            <p class="font-bold">أضف مفتاح Gemini API المجاني للبدء</p>
-            <p class="text-xs text-amber-800 mt-0.5">المفاتيح تُحفظ على موبايلك فقط، مع دعم 6 مفاتيح أو أكثر وتبديل تلقائي للموديلات.</p>
+            <p class="font-bold">Add your free Gemini API key(s) to start</p>
+            <p class="text-xs text-amber-800 mt-0.5">Keys stay locally on your device, with support for 6+ keys and automatic model fallback.</p>
           </div>
         </div>
         <button id="btnGoSettingsFromBanner" type="button" class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
-          الإعدادات
+          Settings
         </button>
       </div>
 
@@ -99,23 +95,23 @@
       <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-slate-900">قراءة روشتة جديدة</h2>
-            <p class="text-xs text-slate-500">ترتيب الموديلات: <span id="activeChainPreview" class="ltr font-semibold text-teal-700">Hydrogen → 3.8 Flash → 3.6 Flash → 2.5 Flash</span></p>
+            <h2 class="text-base font-bold text-slate-900">Scan New Prescription</h2>
+            <p class="text-xs text-slate-500">Model Chain: <span id="activeChainPreview" class="font-semibold text-teal-700">4-hydrogen → 3.8-flash → 3.6-flash → 2.5-flash</span></p>
           </div>
           <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
             <input id="chkEnhanceImage" type="checkbox" checked class="rounded text-teal-600 focus:ring-teal-500" />
-            <span>تحسين الخط</span>
+            <span>Enhance Ink</span>
           </label>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <button id="btnCamera" type="button" class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-2xl bg-[#0f4c5c] hover:bg-[#0b3b48] active:scale-[0.98] text-white font-bold text-sm transition shadow-sm">
             <i data-lucide="camera" class="w-6 h-6 text-teal-200"></i>
-            <span>تصوير روشتة</span>
+            <span>Take Photo</span>
           </button>
           <button id="btnGallery" type="button" class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-2xl bg-teal-50 hover:bg-teal-100 active:scale-[0.98] text-[#0f4c5c] border border-teal-200 font-bold text-sm transition">
             <i data-lucide="image-plus" class="w-6 h-6 text-teal-700"></i>
-            <span>اختيار من المعرض</span>
+            <span>Choose from Gallery</span>
           </button>
         </div>
 
@@ -125,15 +121,15 @@
         <!-- Preview & Analyze Controls -->
         <div id="previewBox" class="hidden space-y-3 pt-2 border-t border-slate-100">
           <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-slate-200 max-h-72 flex items-center justify-center">
-            <img id="previewImg" alt="معاينة الروشتة" class="max-h-72 max-w-full h-auto object-contain" />
-            <button id="btnClearPreview" type="button" class="absolute top-2 left-2 bg-slate-900/75 hover:bg-slate-900 text-white p-1.5 rounded-full transition" title="حذف الصورة">
+            <img id="previewImg" alt="Prescription Preview" class="max-h-72 max-w-full h-auto object-contain" />
+            <button id="btnClearPreview" type="button" class="absolute top-2 right-2 bg-slate-900/75 hover:bg-slate-900 text-white p-1.5 rounded-full transition" title="Remove Image">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
-            <span id="previewMetaBadge" class="absolute bottom-2 right-2 bg-slate-900/75 text-white text-[11px] px-2 py-0.5 rounded-md ltr"></span>
+            <span id="previewMetaBadge" class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-[11px] px-2 py-0.5 rounded-md"></span>
           </div>
           <button id="btnAnalyze" type="button" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
             <i data-lucide="sparkles" class="w-5 h-5"></i>
-            <span>تحليل الروشتة الآن</span>
+            <span>Analyze Prescription Now</span>
           </button>
         </div>
 
@@ -142,13 +138,13 @@
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-3 h-3 rounded-full bg-teal-600 pulse-ring shrink-0"></div>
-              <span id="loadingStageText" class="text-sm font-bold text-teal-900 truncate">جاري قراءة الروشتة...</span>
+              <span id="loadingStageText" class="text-sm font-bold text-teal-900 truncate">Reading prescription...</span>
             </div>
-            <span id="loadingTimer" class="text-xs font-mono font-bold bg-white text-teal-800 border border-teal-200 px-2 py-0.5 rounded-lg ltr">0.0s</span>
+            <span id="loadingTimer" class="text-xs font-mono font-bold bg-white text-teal-800 border border-teal-200 px-2 py-0.5 rounded-lg">0.0s</span>
           </div>
-          <p id="loadingModelDetail" class="text-xs text-teal-800/90 ltr-block"></p>
+          <p id="loadingModelDetail" class="text-xs text-teal-800/90"></p>
           <button id="btnCancelAnalyze" type="button" class="text-xs font-semibold text-rose-700 hover:text-rose-800 underline">
-            إلغاء العملية
+            Cancel
           </button>
         </div>
       </div>
@@ -164,15 +160,15 @@
         <!-- Uncertain Medications (Top 3 Candidates + Pharmacist Selection) -->
         <div id="uncertainSection" class="space-y-2.5"></div>
 
-        <!-- Raw Fallback Text (if JSON parse wasn't possible) -->
+        <!-- Raw Fallback Text -->
         <div id="rawFallbackCard" class="hidden bg-white rounded-2xl p-4 card-shadow border border-slate-200 text-sm whitespace-pre-wrap leading-relaxed"></div>
 
         <!-- Result Footer Actions -->
         <div class="flex items-center justify-between gap-2 pt-1">
-          <span id="resultRunMeta" class="text-[11px] text-slate-500 ltr"></span>
+          <span id="resultRunMeta" class="text-[11px] text-slate-500"></span>
           <button id="btnCopySummary" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f4c5c] bg-white border border-slate-200 hover:bg-slate-50 px-3 py-2 rounded-xl transition">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>نسخ النتيجة</span>
+            <span>Copy Summary</span>
           </button>
         </div>
       </div>
@@ -184,17 +180,17 @@
       <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h2 class="text-base font-bold text-slate-900">قاعدة بيانات الأدوية المصرية</h2>
-            <p id="dbStatusText" class="text-xs text-slate-500">محمّل حالياً: 5 أصناف مبدئية — اضغط تحديث لتحميل الـ 25,070 دواء أوفلاين</p>
+            <h2 class="text-base font-bold text-slate-900">Egyptian Drug Database</h2>
+            <p id="dbStatusText" class="text-xs text-slate-500">Loaded: 5 starter drugs — tap Download to cache 25,070 drugs offline</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btnSyncDb" type="button" class="inline-flex items-center gap-1.5 bg-[#0f4c5c] hover:bg-[#0b3b48] text-white text-xs font-bold px-3 py-2 rounded-xl transition">
               <i data-lucide="cloud-download" class="w-4 h-4"></i>
-              <span>تحميل 25,070 دواء</span>
+              <span>Download 25,070 Drugs</span>
             </button>
-            <button id="btnImportDbFile" type="button" title="استيراد ملف JSON أو CSV محلي" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-2 rounded-xl transition">
+            <button id="btnImportDbFile" type="button" title="Import local JSON or CSV file" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-2 rounded-xl transition">
               <i data-lucide="upload" class="w-4 h-4"></i>
-              <span>ملف</span>
+              <span>File</span>
             </button>
             <input id="inputDbFile" type="file" accept=".json,.csv" class="hidden" />
           </div>
@@ -205,14 +201,14 @@
           <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
             <div id="dbSyncBar" class="bg-teal-600 h-2 rounded-full transition-all duration-300" style="width: 15%"></div>
           </div>
-          <p id="dbSyncLabel" class="text-[11px] text-teal-800 font-medium">جاري تحميل قاعدة البيانات وحفظها أوفلاين...</p>
+          <p id="dbSyncLabel" class="text-[11px] text-teal-800 font-medium">Downloading database and caching offline...</p>
         </div>
 
         <!-- Search Box -->
         <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="dbSearchInput" type="text" placeholder="ابحث بالاسم أو المادة أو بالنجوم (مثال: pan*ol أو بان*ول)..." class="w-full pr-10 pl-9 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm" />
-          <button id="btnClearDbSearch" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="dbSearchInput" type="text" placeholder="Search brand, active ingredient, or wildcards (e.g. pan*ol)..." class="w-full pl-10 pr-9 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm" />
+          <button id="btnClearDbSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -220,33 +216,33 @@
         <!-- Search Mode Filter Pills -->
         <div class="grid grid-cols-3 gap-2">
           <button id="filterAll" type="button" data-filter="all" class="db-filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-[#0f4c5c] text-white border-[#0f4c5c]">
-            الكل
+            All Fields
           </button>
           <button id="filterBrand" type="button" data-filter="brand" class="db-filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
-            الاسم التجاري
+            Brand Name
           </button>
           <button id="filterIngredient" type="button" data-filter="ingredient" class="db-filter-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
-            المادة الفعالة
+            Active Ingredient
           </button>
         </div>
 
         <!-- Dosage Form Filter -->
         <div class="flex items-center gap-2">
-          <label for="dbFormFilter" class="text-xs font-bold text-slate-700 shrink-0">الشكل الدوائي:</label>
+          <label for="dbFormFilter" class="text-xs font-bold text-slate-700 shrink-0">Dosage Form:</label>
           <select id="dbFormFilter" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800 focus:border-teal-600 outline-none">
-            <option value="all">كل الأشكال الدوائية</option>
-            <option value="solid">أقراص وكبسولات (Tabs / Caps)</option>
-            <option value="liquid">شراب ومعلق (Syrup / Susp)</option>
-            <option value="injection">حقن وأمبولات (Injection / Amp / Vial)</option>
-            <option value="topical">كريم وجيل ومرهم (Cream / Gel / Oint)</option>
-            <option value="drops">قطرات وبخاخات (Drops / Spray)</option>
-            <option value="supp">لبوس وأكياس (Supp / Sachet)</option>
+            <option value="all">All Dosage Forms</option>
+            <option value="solid">Tablets &amp; Capsules (Tabs / Caps)</option>
+            <option value="liquid">Syrup &amp; Suspension (Syr / Susp)</option>
+            <option value="injection">Injections &amp; Vials (Amp / Vial / Inj)</option>
+            <option value="topical">Topical (Cream / Gel / Ointment)</option>
+            <option value="drops">Drops &amp; Sprays (Eye / Ear / Nasal)</option>
+            <option value="supp">Suppositories &amp; Sachets</option>
           </select>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-slate-500 pt-0.5">
-          <span id="dbResultCount">عرض 5 نتائج</span>
-          <span id="dbFilterHint" class="text-teal-700 font-medium">بحث لحظي بأول حروف أو أي جزء من الاسم</span>
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-0.5 flex-wrap gap-1">
+          <span id="dbResultCount">Showing 5 results</span>
+          <span id="dbFilterHint" class="text-teal-700 font-medium">Supports prefix, substring &amp; * wildcards</span>
         </div>
       </div>
 
@@ -260,10 +256,10 @@
       <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-slate-900">ذاكرة تصحيحات الصيدلي</h2>
-            <p class="text-xs text-slate-500">كل بديل تعتمده يُضاف تلقائياً للبرومبت في الروشتات القادمة لرفع الدقة.</p>
+            <h2 class="text-base font-bold text-slate-900">Pharmacist Learning Memory</h2>
+            <p class="text-xs text-slate-500">Confirmed drug selections are injected into future prompts to improve handwriting accuracy.</p>
           </div>
-          <span id="correctionsCountBadge" class="text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full">0 تصحيح</span>
+          <span id="correctionsCountBadge" class="text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full shrink-0">0 Saved</span>
         </div>
         <div id="correctionsList" class="space-y-2"></div>
       </div>
@@ -271,8 +267,8 @@
       <!-- Prescription History -->
       <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-bold text-slate-900">سجل الروشتات السابقة</h2>
-          <button id="btnClearHistory" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700">مسح السجل</button>
+          <h2 class="text-base font-bold text-slate-900">Prescription History</h2>
+          <button id="btnClearHistory" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Clear History</button>
         </div>
         <div id="historyList" class="space-y-2.5"></div>
       </div>
@@ -285,78 +281,78 @@
       <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 space-y-3.5">
         <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
           <i data-lucide="cpu" class="w-5 h-5 text-teal-700"></i>
-          <span>مفاتيح Gemini وترتيب الموديلات</span>
+          <span>Gemini API Keys &amp; Model Priority</span>
         </h2>
 
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label for="inputApiKeys" class="block text-xs font-bold text-slate-700">مفاتيح Gemini API (مفتاح في كل سطر — يدعم 5 أو 6 أو أكثر)</label>
-            <span id="apiKeysCountBadge" class="text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-full">0 مفاتيح</span>
+            <label for="inputApiKeys" class="block text-xs font-bold text-slate-700">Gemini API Keys (one key per line — supports 5, 6+ keys)</label>
+            <span id="apiKeysCountBadge" class="text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-full">0 Keys</span>
           </div>
-          <textarea id="inputApiKeys" rows="5" placeholder="AIzaSy... (المفتاح 1)&#10;AIzaSy... (المفتاح 2)&#10;AIzaSy... (المفتاح 3)&#10;AIzaSy... (المفتاح 4)&#10;AIzaSy... (المفتاح 5)&#10;AIzaSy... (المفتاح 6)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-mono ltr-block focus:border-teal-600 outline-none"></textarea>
-          <p class="text-[11px] text-slate-500">لو مفتاح وصل للحد المجاني (429)، التطبيق بيحوّل تلقائياً للمفتاح اللي بعده على نفس الموديل قبل ما ينزل للموديل الأقل.</p>
+          <textarea id="inputApiKeys" rows="5" placeholder="AIzaSy... (Key 1)&#10;AIzaSy... (Key 2)&#10;AIzaSy... (Key 3)&#10;AIzaSy... (Key 4)&#10;AIzaSy... (Key 5)&#10;AIzaSy... (Key 6)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:border-teal-600 outline-none"></textarea>
+          <p class="text-[11px] text-slate-500">On quota limit (HTTP 429), automatically rotates to the next key on the same model before falling back to the next model.</p>
         </div>
 
         <div>
-          <label for="inputModelChain" class="block text-xs font-bold text-slate-700 mb-1">ترتيب الموديلات التلقائي (سطر لكل موديل — يبدأ من الأعلى)</label>
-          <textarea id="inputModelChain" rows="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono ltr-block focus:border-teal-600 outline-none"></textarea>
-          <p class="text-[11px] text-slate-500 mt-1">لو الموديل الأول مشغول (503) أو اتأخر عن المهلة المحددة، ينتقل تلقائياً للموديل اللي تحته في ثانية.</p>
+          <label for="inputModelChain" class="block text-xs font-bold text-slate-700 mb-1">Model Fallback Order (top to bottom, one per line)</label>
+          <textarea id="inputModelChain" rows="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:border-teal-600 outline-none"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1">If the first model is busy (503) or exceeds the timeout, automatically switches to the next model.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="selectThinkingLevel" class="block text-xs font-bold text-slate-700 mb-1">مستوى التفكير (السرعة)</label>
+            <label for="selectThinkingLevel" class="block text-xs font-bold text-slate-700 mb-1">Thinking Level (Speed)</label>
             <select id="selectThinkingLevel" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
-              <option value="low">Low — الأسرع للشباك (6-12 ثانية)</option>
-              <option value="medium">Medium — دقة أعلى (12-22 ثانية)</option>
+              <option value="low">Low — Fastest (6–12s)</option>
+              <option value="medium">Medium — Deeper OCR (12–22s)</option>
             </select>
           </div>
           <div>
-            <label for="inputTimeoutSec" class="block text-xs font-bold text-slate-700 mb-1">مهلة كل موديل قبل التحويل (ثانية)</label>
-            <input id="inputTimeoutSec" type="number" min="8" max="60" value="22" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold ltr-block outline-none" />
+            <label for="inputTimeoutSec" class="block text-xs font-bold text-slate-700 mb-1">Timeout per Model (sec)</label>
+            <input id="inputTimeoutSec" type="number" min="8" max="60" value="22" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold outline-none" />
           </div>
         </div>
 
         <!-- Optional Make.com Webhook Mode -->
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">وضع التشغيل (مباشر أو Make Webhook)</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700">Execution Mode</span>
             <select id="selectRunMode" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-              <option value="direct">مباشر لـ Gemini API (الأسرع)</option>
-              <option value="make">عبر Make.com Webhook</option>
+              <option value="direct">Direct Gemini API (Fastest)</option>
+              <option value="make">Make.com Custom Webhook</option>
             </select>
           </div>
           <div id="makeSettingsBox" class="hidden space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <input id="inputMakeUrl" type="url" placeholder="https://hook.eu1.make.com/..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs ltr-block" />
-            <input id="inputMakePin" type="text" placeholder="كود الـ PIN السري لفلتر Make (اختياري)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs ltr-block" />
+            <input id="inputMakeUrl" type="url" placeholder="https://hook.eu1.make.com/..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input id="inputMakePin" type="text" placeholder="Make Webhook Secret PIN (optional)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
           </div>
         </div>
 
         <!-- Editable System Prompt -->
         <div class="pt-3 border-t border-slate-100 space-y-2">
           <div class="flex items-center justify-between">
-            <label for="inputSystemPrompt" class="text-xs font-bold text-slate-700">البرومبت الطبي (بدون سعر وبدون تحذير FDA)</label>
-            <button id="btnResetPrompt" type="button" class="text-[11px] font-bold text-teal-700 hover:underline">استعادة الافتراضي</button>
+            <label for="inputSystemPrompt" class="text-xs font-bold text-slate-700">Clinical System Prompt (No Prices / No FDA Warnings)</label>
+            <button id="btnResetPrompt" type="button" class="text-[11px] font-bold text-teal-700 hover:underline">Reset Default</button>
           </div>
-          <textarea id="inputSystemPrompt" rows="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono ltr-block focus:border-teal-600 outline-none"></textarea>
+          <textarea id="inputSystemPrompt" rows="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:border-teal-600 outline-none"></textarea>
         </div>
 
         <!-- PIN Lock -->
         <div class="pt-3 border-t border-slate-100 space-y-2">
-          <label for="inputAppPin" class="block text-xs font-bold text-slate-700">قفل التطبيق برقم سري PIN (اتركه فارغاً لإلغاء القفل)</label>
-          <input id="inputAppPin" type="password" inputmode="numeric" maxlength="6" placeholder="مثال: 1234" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm ltr-block outline-none" />
+          <label for="inputAppPin" class="block text-xs font-bold text-slate-700">App PIN Lock (leave blank to disable)</label>
+          <input id="inputAppPin" type="password" inputmode="numeric" maxlength="6" placeholder="e.g. 1234" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none" />
         </div>
 
         <button id="btnSaveSettings" type="button" class="w-full py-3 rounded-xl bg-[#0f4c5c] hover:bg-[#0b3b48] text-white font-bold text-sm transition shadow-sm">
-          حفظ الإعدادات
+          Save Settings
         </button>
       </div>
 
       <!-- Source Attribution -->
       <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs text-slate-600 space-y-1">
-        <p class="font-bold text-slate-800">مصادر البيانات والاعتماد الطبي</p>
-        <p>قاعدة بيانات الأدوية المصرية (25,070 صنف — ترخيص CC0): <a href="https://github.com/karem505/egyptian-drug-database" target="_blank" rel="noopener" class="text-teal-700 underline font-semibold ltr">karem505/egyptian-drug-database</a></p>
-        <p class="text-[11px] text-slate-500">هذا التطبيق أداة مساعدة للصيدلي لتسريع القراءة والبحث، ولا يغني عن المراجعة المهنية للصيدلي قبل الصرف.</p>
+        <p class="font-bold text-slate-800">Data Source &amp; Clinical Disclaimer</p>
+        <p>Egyptian Drug Database (25,070 medicines, CC0-1.0): <a href="https://github.com/karem505/egyptian-drug-database" target="_blank" rel="noopener" class="text-teal-700 underline font-semibold">karem505/egyptian-drug-database</a></p>
+        <p class="text-[11px] text-slate-500">Clinical decision-support aid for pharmacists. Always verify the original prescription before dispensing.</p>
       </div>
     </section>
 
@@ -367,19 +363,19 @@
     <div class="max-w-3xl mx-auto grid grid-cols-4">
       <button id="nav-scanner" type="button" data-tab="scanner" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-[#0f4c5c] font-bold">
         <i data-lucide="scan-line" class="w-5 h-5"></i>
-        <span class="text-[11px]">الروشتة</span>
+        <span class="text-[11px]">Scanner</span>
       </button>
       <button id="nav-database" type="button" data-tab="database" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
         <i data-lucide="database" class="w-5 h-5"></i>
-        <span class="text-[11px]">قاعدة الأدوية</span>
+        <span class="text-[11px]">Database</span>
       </button>
       <button id="nav-history" type="button" data-tab="history" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
         <i data-lucide="history" class="w-5 h-5"></i>
-        <span class="text-[11px]">السجل</span>
+        <span class="text-[11px]">History</span>
       </button>
       <button id="nav-settings" type="button" data-tab="settings" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-slate-500 font-medium">
         <i data-lucide="settings" class="w-5 h-5"></i>
-        <span class="text-[11px]">الإعدادات</span>
+        <span class="text-[11px]">Settings</span>
       </button>
     </div>
   </nav>
@@ -391,13 +387,13 @@
         <i data-lucide="shield-check" class="w-6 h-6"></i>
       </div>
       <div>
-        <h3 class="text-base font-bold text-slate-900">التطبيق مقفول برقم سري</h3>
-        <p class="text-xs text-slate-500 mt-1">أدخل كود الـ PIN لفتح قارئ الروشتات</p>
+        <h3 class="text-base font-bold text-slate-900">App Locked</h3>
+        <p class="text-xs text-slate-500 mt-1">Enter your PIN to unlock Rx Clinical Agent</p>
       </div>
-      <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 outline-none ltr-block" />
-      <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-600">كود الـ PIN غير صحيح</p>
+      <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 outline-none" />
+      <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-600">Incorrect PIN</p>
       <button id="btnUnlockApp" type="button" class="w-full py-2.5 rounded-xl bg-[#0f4c5c] hover:bg-[#0b3b48] text-white font-bold text-sm transition">
-        فتح التطبيق
+        Unlock
       </button>
     </div>
   </div>
@@ -405,11 +401,11 @@
   <!-- In-page Confirm Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl p-5 w-full max-w-xs space-y-4 shadow-xl">
-      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">تأكيد</h3>
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm</h3>
       <p id="confirmBody" class="text-sm text-slate-600"></p>
       <div class="flex items-center justify-end gap-2">
-        <button id="btnConfirmCancel" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">إلغاء</button>
-        <button id="btnConfirmOk" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">تأكيد</button>
+        <button id="btnConfirmCancel" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Cancel</button>
+        <button id="btnConfirmOk" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">Confirm</button>
       </div>
     </div>
   </div>
@@ -438,7 +434,8 @@ CRITICAL RULES:
 2. NEVER include drug prices or FDA warnings.
 3. For every medication line, verify compatibility with the prescribing physician's medical specialty.
 4. If confidence >= 80%, place in "confirmed". If confidence < 80% (unclear handwriting), place in "uncertain" with up to 3 closest Egyptian brand-name drug candidates sharing the visible first letters, strength, and dosage form. Only mark "Unreadable" if zero letters are legible.
-5. Return ONLY valid JSON matching this exact schema (no markdown fences):
+5. Output all descriptions and dosing instructions in clear English.
+6. Return ONLY valid JSON matching this exact schema (no markdown fences):
 {
   "doctor_name": "string or Unidentified",
   "doctor_specialty": "string or Unidentified",
@@ -453,7 +450,7 @@ CRITICAL RULES:
       "active_ingredient": "scientific / generic name",
       "strength_form": "e.g. 90 mg Tablets",
       "drug_class": "pharmacological / therapeutic class",
-      "dosing_ar": "Arabic dosing instructions if visible",
+      "dosing": "dosing instructions in English if visible",
       "specialty_match": "High | Moderate | Flagged",
       "specialty_note": "short 1-line note if flagged or relevant",
       "confidence": 90
@@ -463,7 +460,7 @@ CRITICAL RULES:
     {
       "line_number": 2,
       "raw_letters": "exact visible handwriting",
-      "dosing_ar": "Arabic dosing instructions if visible",
+      "dosing": "dosing instructions in English if visible",
       "specialty_note": "short specialty context",
       "candidates": [
         {
@@ -478,7 +475,6 @@ CRITICAL RULES:
   ]
 }`;
 
-      // Grounded starter entries from karem505/egyptian-drug-database README (no prices)
       const STARTER_DRUGS = [
         { commercial_name_en: 'PANADOL EXTRA 48 F.C. TABS.', commercial_name_ar: 'بانادول إكسترا', scientific_name: 'CAFFEINE+PARACETAMOL', manufacturer: 'GLAXO SMITHKLINE', drug_class: 'Analgesic / Antipyretic', route: 'ORAL.SOLID' },
         { commercial_name_en: 'AUGMENTIN 1 GM 14 F.C. TABS.', commercial_name_ar: 'أوجمنتين', scientific_name: 'AMOXICILLIN+CLAVULANIC ACID', manufacturer: 'GLAXO SMITHKLINE', drug_class: 'Antibiotic (Penicillin + Beta-lactamase Inhibitor)', route: 'ORAL.SOLID' },
@@ -501,7 +497,7 @@ CRITICAL RULES:
       };
 
       let drugDB = STARTER_DRUGS.slice();
-      let dbFilterMode = 'all'; // all | brand | ingredient
+      let dbFilterMode = 'all';
       let historyRecords = [];
       let corrections = [];
       let currentImageBase64 = '';
@@ -620,7 +616,7 @@ CRITICAL RULES:
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ==================== PWA MANIFEST (INLINE BLOB) ====================
+      // ==================== PWA MANIFEST ====================
       function initPwaManifest() {
         try {
           const canvas = document.createElement('canvas');
@@ -659,10 +655,10 @@ CRITICAL RULES:
       function processImageFile(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error('تعذر قراءة الصورة'));
+          reader.onerror = () => reject(new Error('Could not read image file'));
           reader.onload = (ev) => {
             const img = new Image();
-            img.onerror = () => reject(new Error('ملف الصورة غير صالح'));
+            img.onerror = () => reject(new Error('Invalid image file'));
             img.onload = () => {
               const maxDim = 1280;
               let w = img.width;
@@ -681,7 +677,6 @@ CRITICAL RULES:
               ctx.drawImage(img, 0, 0, w, h);
               const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
 
-              // Small thumbnail for local history
               const tCanvas = document.createElement('canvas');
               const tw = 220;
               const th = Math.max(120, Math.round((h * tw) / w));
@@ -711,11 +706,11 @@ CRITICAL RULES:
           document.getElementById('previewBox').classList.remove('hidden');
           document.getElementById('resultsArea').classList.add('hidden');
         } catch (err) {
-          showToast(err.message || 'تعذر تجهيز الصورة');
+          showToast(err.message || 'Could not process image');
         }
       }
 
-      // ==================== EGYPTIAN DRUG DATABASE (SYNC, IMPORT & SEARCH) ====================
+      // ==================== EGYPTIAN DRUG DATABASE ====================
       function stripPriceField(rawList) {
         return rawList.map((d) => ({
           commercial_name_en: String(d.commercial_name_en || d.name || d.brand || '').trim(),
@@ -731,8 +726,8 @@ CRITICAL RULES:
         const count = drugDB.length;
         document.getElementById('dbCountBadge').textContent = `${count.toLocaleString()} Drugs`;
         document.getElementById('dbStatusText').textContent = count > 100
-          ? `محفوظ أوفلاين على جهازك: ${count.toLocaleString()} دواء مصري (جاهز بدون إنترنت)`
-          : `محمّل حالياً: ${count} أصناف مبدئية — اضغط الزر لتحميل الـ 25,070 دواء أوفلاين`;
+          ? `Cached offline on device: ${count.toLocaleString()} Egyptian medicines`
+          : `Loaded: ${count} starter drugs — tap Download to cache 25,070 drugs offline`;
       }
 
       async function syncEgyptianDatabase() {
@@ -743,28 +738,28 @@ CRITICAL RULES:
 
         prog.classList.remove('hidden');
         bar.style.width = '20%';
-        label.textContent = 'جاري تحميل ملف 25,070 دواء من GitHub...';
+        label.textContent = 'Downloading 25,070 Egyptian medicines from GitHub...';
         btn.disabled = true;
 
         try {
           const resp = await fetch(DB_URL);
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           bar.style.width = '65%';
-          label.textContent = 'جاري تجهيز الفهرس وحذف خانات السعر...';
+          label.textContent = 'Indexing database & stripping price fields...';
           const json = await resp.json();
-          if (!Array.isArray(json) || json.length === 0) throw new Error('بيانات غير صالحة');
+          if (!Array.isArray(json) || json.length === 0) throw new Error('Invalid dataset');
 
           drugDB = stripPriceField(json);
           bar.style.width = '90%';
-          label.textContent = 'جاري الحفظ أوفلاين في ذاكرة المتصفح...';
+          label.textContent = 'Saving offline to IndexedDB...';
           await idbSet('egyptian_drugs_v1', drugDB);
 
           bar.style.width = '100%';
           updateDbBadges();
           renderDbSearch();
-          showToast(`تم تحميل وحفظ ${drugDB.length.toLocaleString()} دواء مصري أوفلاين بنجاح!`);
+          showToast(`Cached ${drugDB.length.toLocaleString()} Egyptian drugs offline!`);
         } catch (err) {
-          showToast('تعذر التحميل المباشر — يمكنك رفع ملف JSON/CSV يدوياً من زر "ملف".', 4000);
+          showToast('Download failed — you can import a local JSON/CSV file via "File".', 4000);
         } finally {
           btn.disabled = false;
           setTimeout(() => prog.classList.add('hidden'), 1200);
@@ -805,14 +800,14 @@ CRITICAL RULES:
             parsed = parseSimpleCsv(text);
           }
           const cleaned = stripPriceField(Array.isArray(parsed) ? parsed : []);
-          if (!cleaned.length) throw new Error('الملف فارغ أو غير متوافق');
+          if (!cleaned.length) throw new Error('Empty or invalid file');
           drugDB = cleaned;
           await idbSet('egyptian_drugs_v1', drugDB);
           updateDbBadges();
           renderDbSearch();
-          showToast(`تم استيراد ${drugDB.length.toLocaleString()} دواء بنجاح!`);
+          showToast(`Imported ${drugDB.length.toLocaleString()} drugs successfully!`);
         } catch (e) {
-          showToast('تعذر قراءة الملف: تأكد أنه JSON أو CSV صحيح.');
+          showToast('Could not read file — please use a valid JSON or CSV file.');
         }
       }
 
@@ -917,7 +912,7 @@ CRITICAL RULES:
       function openEquivalentsFor(activeIngredient) {
         const clean = String(activeIngredient || '').split('(')[0].trim();
         if (!clean) {
-          showToast('لا توجد مادة فعالة محددة لهذا الصنف');
+          showToast('No active ingredient specified for this item');
           return;
         }
         dbFilterMode = 'ingredient';
@@ -939,9 +934,9 @@ CRITICAL RULES:
           }
         });
         const hintMap = {
-          all: 'يبحث في الاسم التجاري (عربي/إنجليزي) + المادة الفعالة',
-          brand: 'يبحث في الاسم التجاري بأول حروف أو أي جزء من الاسم',
-          ingredient: 'يبحث بالمادة الفعالة لإظهار جميع المثائل والبدائل المصرية'
+          all: 'Searches Brand Name (EN/AR) + Active Ingredient',
+          brand: 'Searches Brand Name (supports prefix, substring & * wildcards)',
+          ingredient: 'Searches Active Ingredient to list all Egyptian equivalents'
         };
         document.getElementById('dbFilterHint').textContent = hintMap[dbFilterMode] || '';
       }
@@ -951,12 +946,12 @@ CRITICAL RULES:
         document.getElementById('btnClearDbSearch').classList.toggle('hidden', !q.trim());
         const results = searchLocalDrugs(q, dbFilterMode, 60);
         document.getElementById('dbResultCount').textContent = q.trim()
-          ? `تم العثور على ${results.length}${results.length === 60 ? '+' : ''} نتيجة`
-          : `عرض أول ${results.length} أصناف من إجمالي ${drugDB.length.toLocaleString()}`;
+          ? `Found ${results.length}${results.length === 60 ? '+' : ''} matches`
+          : `Showing first ${results.length} of ${drugDB.length.toLocaleString()}`;
 
         const list = document.getElementById('dbResultsList');
         if (!results.length) {
-          list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">لا توجد نتائج مطابقة لـ «${escapeHtml(q)}» في القاعدة الحالية.</div>`;
+          list.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">No matches found for "${escapeHtml(q)}".</div>`;
           return;
         }
 
@@ -964,24 +959,24 @@ CRITICAL RULES:
           <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200/80 space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <p class="font-bold text-sm text-[#0f4c5c] ltr-block break-words">${escapeHtml(d.commercial_name_en)}</p>
-                ${d.commercial_name_ar ? `<p class="text-xs font-semibold text-slate-600 mt-0.5">${escapeHtml(d.commercial_name_ar)}</p>` : ''}
+                <p class="font-bold text-sm text-[#0f4c5c] break-words">${escapeHtml(d.commercial_name_en)}</p>
+                ${d.commercial_name_ar ? `<p class="text-xs font-semibold text-slate-500 mt-0.5 rtl-inline">${escapeHtml(d.commercial_name_ar)}</p>` : ''}
               </div>
-              ${d.route ? `<span class="shrink-0 text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md ltr">${escapeHtml(d.route)}</span>` : ''}
+              ${d.route ? `<span class="shrink-0 text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${escapeHtml(d.route)}</span>` : ''}
             </div>
             ${d.scientific_name ? `
               <div class="bg-teal-50/70 border border-teal-100 rounded-xl px-2.5 py-1.5 text-xs">
-                <span class="font-bold text-teal-900">المادة الفعالة: </span>
-                <span class="font-semibold text-teal-800 ltr">${escapeHtml(d.scientific_name)}</span>
+                <span class="font-bold text-teal-900">Active Ingredient: </span>
+                <span class="font-semibold text-teal-800">${escapeHtml(d.scientific_name)}</span>
               </div>` : ''}
             <div class="flex items-center justify-between gap-2 flex-wrap text-[11px] text-slate-600 pt-0.5">
               <div class="space-y-0.5">
-                ${d.drug_class ? `<p><span class="font-bold text-slate-700">الفئة:</span> <span class="ltr">${escapeHtml(d.drug_class)}</span></p>` : ''}
-                ${d.manufacturer ? `<p><span class="font-bold text-slate-700">الشركة:</span> <span class="ltr">${escapeHtml(d.manufacturer)}</span></p>` : ''}
+                ${d.drug_class ? `<p><span class="font-bold text-slate-700">Class:</span> ${escapeHtml(d.drug_class)}</p>` : ''}
+                ${d.manufacturer ? `<p><span class="font-bold text-slate-700">Manufacturer:</span> ${escapeHtml(d.manufacturer)}</p>` : ''}
               </div>
               ${d.scientific_name ? `
                 <button type="button" data-eq="${escapeHtml(d.scientific_name)}" class="btn-show-eq shrink-0 inline-flex items-center gap-1 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition">
-                  <span>عرض المثائل</span>
+                  <span>Show Equivalents</span>
                 </button>` : ''}
             </div>
           </div>
@@ -992,7 +987,6 @@ CRITICAL RULES:
         });
       }
 
-      // Local fuzzy helper to enrich uncertain drugs from cached 25,070-drug DB
       function localFuzzyLookup(rawLetters, limit) {
         const clean = String(rawLetters || '').replace(/[^a-zA-Z0-9\s]/g, '').trim().toLowerCase();
         if (clean.length < 2) return [];
@@ -1045,7 +1039,7 @@ CRITICAL RULES:
             role: 'user',
             parts: [
               { inlineData: { mimeType: 'image/jpeg', data: base64Img } },
-              { text: 'Analyze this Egyptian medical prescription strictly following the JSON schema. No prices, no FDA warnings.' }
+              { text: 'Analyze this Egyptian medical prescription strictly following the JSON schema. Output in English. No prices, no FDA warnings.' }
             ]
           }],
           generationConfig
@@ -1068,7 +1062,7 @@ CRITICAL RULES:
           }
           const data = await resp.json();
           const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
-          if (!text.trim()) throw new Error('رد فارغ من النموذج');
+          if (!text.trim()) throw new Error('Empty response from model');
           return text;
         } catch (err) {
           clearTimeout(timerId);
@@ -1077,7 +1071,7 @@ CRITICAL RULES:
       }
 
       async function callMakeWebhook(base64Img, timeoutMs) {
-        if (!settings.makeUrl) throw new Error('أدخل رابط Make Webhook في الإعدادات أولاً');
+        if (!settings.makeUrl) throw new Error('Enter your Make Webhook URL in Settings first');
         const controller = new AbortController();
         activeAbortController = controller;
         const timerId = setTimeout(() => controller.abort(), timeoutMs);
@@ -1121,12 +1115,12 @@ CRITICAL RULES:
 
       async function runPrescriptionAnalysis() {
         if (!currentImageBase64) {
-          showToast('صوّر أو اختر صورة روشتة أولاً');
+          showToast('Take or choose a prescription photo first');
           return;
         }
         const activeKeys = (settings.apiKeys || []).filter((k) => k && k.trim());
         if (settings.runMode === 'direct' && activeKeys.length === 0) {
-          showToast('أضف مفتاح Gemini API في الإعدادات أولاً');
+          showToast('Add at least one Gemini API key in Settings first');
           switchTab('settings');
           return;
         }
@@ -1153,7 +1147,7 @@ CRITICAL RULES:
 
         try {
           if (settings.runMode === 'make') {
-            stageText.textContent = 'جاري الإرسال إلى Make.com Webhook...';
+            stageText.textContent = 'Sending to Make.com Webhook...';
             modelDetail.textContent = 'Mode: Make.com Custom Webhook';
             rawResponse = await callMakeWebhook(currentImageBase64, Math.max(timeoutMs, 45000));
             usedModel = 'Make.com Webhook';
@@ -1167,9 +1161,9 @@ CRITICAL RULES:
               const model = models[mIdx];
               for (let kIdx = 0; kIdx < keys.length; kIdx++) {
                 stageText.textContent = mIdx === 0
-                  ? `جاري القراءة عبر ${model}...`
-                  : `تحويل تلقائي إلى ${model}...`;
-                modelDetail.textContent = `Trying [${mIdx + 1}/${models.length}]: ${model} (Key ${kIdx + 1})`;
+                  ? `Reading with ${model}...`
+                  : `Auto-fallback to ${model}...`;
+                modelDetail.textContent = `Trying [${mIdx + 1}/${models.length}]: ${model} (Key ${kIdx + 1}/${keys.length})`;
                 try {
                   rawResponse = await callGeminiSingle(model, keys[kIdx], currentImageBase64, timeoutMs);
                   usedModel = model;
@@ -1177,16 +1171,15 @@ CRITICAL RULES:
                 } catch (err) {
                   lastErr = err;
                   if (err.name === 'AbortError' && !activeAbortController) {
-                    throw new Error('تم إلغاء العملية');
+                    throw new Error('Operation cancelled');
                   }
-                  // If 429 on Key 1 and Key 2 exists, inner loop tries Key 2; otherwise moves to next model
                   if (err.status !== 429) break;
                 }
               }
             }
 
             if (!rawResponse) {
-              throw lastErr || new Error('تعذر الاتصال بجميع الموديلات');
+              throw lastErr || new Error('All configured models failed to respond');
             }
           }
 
@@ -1194,7 +1187,7 @@ CRITICAL RULES:
           const parsed = tryParseRxJson(rawResponse);
           currentResultObj = {
             id: Date.now(),
-            date: new Date().toLocaleString('ar-EG'),
+            date: new Date().toLocaleString('en-US'),
             model: usedModel,
             elapsedSec,
             thumb: currentImageThumb,
@@ -1202,7 +1195,6 @@ CRITICAL RULES:
             rawText: rawResponse
           };
 
-          // Enrich uncertain items with local 25,070-drug fuzzy matches if < 3 candidates
           if (parsed && Array.isArray(parsed.uncertain)) {
             parsed.uncertain.forEach((item) => {
               item.candidates = Array.isArray(item.candidates) ? item.candidates : [];
@@ -1229,9 +1221,9 @@ CRITICAL RULES:
 
           renderAnalysisResult(currentResultObj);
           await saveHistoryRecord(currentResultObj);
-          showToast(`تمت القراءة في ${elapsedSec} ثانية عبر ${usedModel}`);
+          showToast(`Completed in ${elapsedSec}s via ${usedModel}`);
         } catch (err) {
-          showToast(err.message || 'حدث خطأ أثناء التحليل', 4000);
+          showToast(err.message || 'Analysis failed', 4000);
         } finally {
           clearInterval(timerInterval);
           activeAbortController = null;
@@ -1276,49 +1268,48 @@ CRITICAL RULES:
             <div class="flex items-center gap-2">
               <span class="w-8 h-8 rounded-xl bg-teal-50 text-[#0f4c5c] flex items-center justify-center font-bold text-sm">Rx</span>
               <div>
-                <p class="text-sm font-bold text-slate-900">${escapeHtml(data.doctor_specialty || 'تخصص غير محدد')}</p>
+                <p class="text-sm font-bold text-slate-900">${escapeHtml(data.doctor_specialty || 'Unidentified Specialty')}</p>
                 <p class="text-xs text-slate-500">${escapeHtml(data.doctor_name || '')}</p>
               </div>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ltr ${statusBadgeColor}">${escapeHtml(data.image_status || 'Readable')}</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${statusBadgeColor}">${escapeHtml(data.image_status || 'Readable')}</span>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-1 text-xs text-slate-600">
             <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
-              <span class="font-bold text-slate-700">المريض:</span> ${escapeHtml(data.patient_info || 'غير محدد')}
+              <span class="font-bold text-slate-700">Patient:</span> ${escapeHtml(data.patient_info || 'Not specified')}
             </div>
             <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
-              <span class="font-bold text-slate-700">التشخيص:</span> ${escapeHtml(data.diagnosis || 'غير محدد')}
+              <span class="font-bold text-slate-700">Diagnosis:</span> ${escapeHtml(data.diagnosis || 'Not specified')}
             </div>
           </div>
         `;
 
-        // Confirmed drugs
         const confirmed = Array.isArray(data.confirmed) ? data.confirmed : [];
         if (confirmed.length) {
           confirmedSec.innerHTML = `
-            <h3 class="text-xs font-bold text-emerald-800 px-1">أدوية مؤكدة (${confirmed.length})</h3>
+            <h3 class="text-xs font-bold text-emerald-800 px-1 uppercase tracking-wide">Confirmed Medications (${confirmed.length})</h3>
             ${confirmed.map((m) => `
-              <div class="bg-white rounded-2xl p-3.5 card-shadow border-r-4 border-emerald-500 border border-slate-200/80 space-y-2">
+              <div class="bg-white rounded-2xl p-3.5 card-shadow border-l-4 border-emerald-500 border border-slate-200/80 space-y-2">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <p class="text-sm font-extrabold text-slate-900 ltr-block">${escapeHtml(m.brand_name)} <span class="text-xs font-semibold text-teal-700">${escapeHtml(m.strength_form || '')}</span></p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">الحروف المرئية: <span class="font-mono font-semibold text-slate-700 ltr">${escapeHtml(m.raw_letters || '')}</span></p>
+                    <p class="text-sm font-extrabold text-slate-900">${escapeHtml(m.brand_name)} <span class="text-xs font-semibold text-teal-700">${escapeHtml(m.strength_form || '')}</span></p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Raw OCR: <span class="font-mono font-semibold text-slate-700">${escapeHtml(m.raw_letters || '')}</span></p>
                   </div>
-                  <span class="shrink-0 text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-lg ltr">${escapeHtml(m.confidence)}%</span>
+                  <span class="shrink-0 text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-lg">${escapeHtml(m.confidence)}%</span>
                 </div>
                 <div class="bg-teal-50/70 rounded-xl px-2.5 py-1.5 text-xs">
-                  <span class="font-bold text-teal-900">المادة الفعالة: </span>
-                  <span class="font-semibold text-teal-800 ltr">${escapeHtml(m.active_ingredient || '—')}</span>
+                  <span class="font-bold text-teal-900">Active Ingredient: </span>
+                  <span class="font-semibold text-teal-800">${escapeHtml(m.active_ingredient || '—')}</span>
                 </div>
                 <div class="text-xs text-slate-700 space-y-1">
-                  <p><span class="font-bold">الفئة الدوائية:</span> <span class="ltr">${escapeHtml(m.drug_class || '—')}</span></p>
-                  ${m.dosing_ar ? `<p><span class="font-bold">الجرعة:</span> ${escapeHtml(m.dosing_ar)}</p>` : ''}
-                  <p><span class="font-bold">توافق التخصص:</span> <span class="font-bold ${m.specialty_match === 'Flagged' ? 'text-rose-600' : 'text-emerald-700'} ltr">${escapeHtml(m.specialty_match || 'High')}</span> ${m.specialty_note ? `— ${escapeHtml(m.specialty_note)}` : ''}</p>
+                  <p><span class="font-bold">Drug Class:</span> ${escapeHtml(m.drug_class || '—')}</p>
+                  ${(m.dosing || m.dosing_ar) ? `<p><span class="font-bold">Dosing:</span> ${escapeHtml(m.dosing || m.dosing_ar)}</p>` : ''}
+                  <p><span class="font-bold">Specialty Match:</span> <span class="font-bold ${m.specialty_match === 'Flagged' ? 'text-rose-600' : 'text-emerald-700'}">${escapeHtml(m.specialty_match || 'High')}</span> ${m.specialty_note ? `— ${escapeHtml(m.specialty_note)}` : ''}</p>
                 </div>
                 ${m.active_ingredient ? `
                   <div class="pt-1 flex justify-end">
                     <button type="button" data-eq="${escapeHtml(m.active_ingredient)}" class="btn-rx-eq inline-flex items-center gap-1 bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
-                      <span>عرض المثائل المصرية</span>
+                      <span>Show Equivalents</span>
                     </button>
                   </div>` : ''}
               </div>
@@ -1328,49 +1319,48 @@ CRITICAL RULES:
           confirmedSec.innerHTML = '';
         }
 
-        // Uncertain drugs (Top 3 Candidates + Pharmacist Selection)
         const uncertain = Array.isArray(data.uncertain) ? data.uncertain : [];
         if (uncertain.length) {
           uncertainSec.innerHTML = `
-            <h3 class="text-xs font-bold text-amber-800 px-1">أدوية تحتاج مراجعة الصيدلي (${uncertain.length})</h3>
+            <h3 class="text-xs font-bold text-amber-800 px-1 uppercase tracking-wide">Needs Pharmacist Review (${uncertain.length})</h3>
             ${uncertain.map((u, uIdx) => `
-              <div class="bg-white rounded-2xl p-3.5 card-shadow border-r-4 border-amber-500 border border-slate-200/80 space-y-2.5">
+              <div class="bg-white rounded-2xl p-3.5 card-shadow border-l-4 border-amber-500 border border-slate-200/80 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <p class="text-xs font-bold text-amber-800">السطر ${escapeHtml(u.line_number || (uIdx + 1))} — Unconfirmed – Pharmacist Review Required</p>
-                    <p class="text-sm font-mono font-bold text-slate-900 ltr-block mt-0.5">${escapeHtml(u.raw_letters || 'Unreadable')}</p>
-                    ${u.dosing_ar ? `<p class="text-xs text-slate-600 mt-0.5">الجرعة: ${escapeHtml(u.dosing_ar)}</p>` : ''}
+                    <p class="text-xs font-bold text-amber-800">Line ${escapeHtml(u.line_number || (uIdx + 1))} — Unconfirmed – Pharmacist Review Required</p>
+                    <p class="text-sm font-mono font-bold text-slate-900 mt-0.5">${escapeHtml(u.raw_letters || 'Unreadable')}</p>
+                    ${(u.dosing || u.dosing_ar) ? `<p class="text-xs text-slate-600 mt-0.5">Dosing: ${escapeHtml(u.dosing || u.dosing_ar)}</p>` : ''}
                   </div>
-                  ${u.pharmacistStatus ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-teal-100 text-teal-900 ltr">${escapeHtml(u.pharmacistStatus)}</span>` : ''}
+                  ${u.pharmacistStatus ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-teal-100 text-teal-900">${escapeHtml(u.pharmacistStatus)}</span>` : ''}
                 </div>
 
                 ${u.candidates && u.candidates.length ? `
                   <div class="space-y-2">
-                    <p class="text-[11px] font-bold text-slate-500">أقرب ${u.candidates.length} أدوية مصرية — اضغط لاعتماد الاختيار الصحيح:</p>
+                    <p class="text-[11px] font-bold text-slate-500">Top ${u.candidates.length} Egyptian Candidates — tap to confirm:</p>
                     ${u.candidates.slice(0, 3).map((c, cIdx) => {
                       const isSel = u.selectedIndex === cIdx;
                       return `
                         <div class="rounded-xl p-2.5 border transition ${isSel ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'} space-y-1.5">
                           <div class="flex items-start justify-between gap-2">
                             <div>
-                              <p class="text-xs font-extrabold text-slate-900 ltr-block">${cIdx + 1}) ${escapeHtml(c.brand_name)} <span class="font-semibold text-teal-700">${escapeHtml(c.strength_form || '')}</span></p>
-                              <p class="text-[11px] text-slate-600 ltr-block">${escapeHtml(c.active_ingredient || '')} ${c.drug_class ? '• ' + escapeHtml(c.drug_class) : ''}</p>
+                              <p class="text-xs font-extrabold text-slate-900">${cIdx + 1}) ${escapeHtml(c.brand_name)} <span class="font-semibold text-teal-700">${escapeHtml(c.strength_form || '')}</span></p>
+                              <p class="text-[11px] text-slate-600">${escapeHtml(c.active_ingredient || '')} ${c.drug_class ? '• ' + escapeHtml(c.drug_class) : ''}</p>
                             </div>
-                            <span class="shrink-0 text-[11px] font-bold bg-white border border-slate-200 px-1.5 py-0.5 rounded ltr">${escapeHtml(c.confidence || 0)}%</span>
+                            <span class="shrink-0 text-[11px] font-bold bg-white border border-slate-200 px-1.5 py-0.5 rounded">${escapeHtml(c.confidence || 0)}%</span>
                           </div>
                           <div class="flex items-center justify-between gap-2 pt-0.5">
                             <button type="button" data-uidx="${uIdx}" data-cidx="${cIdx}" class="btn-select-cand text-[11px] font-bold px-2.5 py-1 rounded-lg transition ${isSel ? 'bg-emerald-600 text-white' : 'bg-[#0f4c5c] hover:bg-[#0b3b48] text-white'}">
-                              ${isSel ? '✓ تم الاعتماد (Pharmacist Selected)' : 'اعتماد هذا الدواء'}
+                              ${isSel ? '✓ Pharmacist Selected' : 'Select This Drug'}
                             </button>
-                            ${c.active_ingredient ? `<button type="button" data-eq="${escapeHtml(c.active_ingredient)}" class="btn-rx-eq text-[11px] font-bold text-teal-700 hover:underline">المثائل</button>` : ''}
+                            ${c.active_ingredient ? `<button type="button" data-eq="${escapeHtml(c.active_ingredient)}" class="btn-rx-eq text-[11px] font-bold text-teal-700 hover:underline">Equivalents</button>` : ''}
                           </div>
                         </div>`;
                     }).join('')}
-                  </div>` : `<p class="text-xs text-rose-700 font-semibold">No reliable match found — يرجى مراجعة الطبيب.</p>`}
+                  </div>` : `<p class="text-xs text-rose-700 font-semibold">No reliable match found — prescriber clarification required.</p>`}
 
                 <div class="flex items-center gap-2 pt-1">
-                  <button type="button" data-uidx="${uIdx}" class="btn-reject-cand text-[11px] font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg">رفض الكل</button>
-                  <button type="button" data-uidx="${uIdx}" class="btn-mark-unreadable text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg">وسم كـ Unreadable</button>
+                  <button type="button" data-uidx="${uIdx}" class="btn-reject-cand text-[11px] font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg">Reject All</button>
+                  <button type="button" data-uidx="${uIdx}" class="btn-mark-unreadable text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg">Mark Unreadable</button>
                 </div>
               </div>
             `).join('')}
@@ -1379,7 +1369,6 @@ CRITICAL RULES:
           uncertainSec.innerHTML = '';
         }
 
-        // Wire buttons inside results
         area.querySelectorAll('.btn-rx-eq').forEach((b) => {
           b.addEventListener('click', () => openEquivalentsFor(b.dataset.eq));
         });
@@ -1394,7 +1383,7 @@ CRITICAL RULES:
             renderAnalysisResult(currentResultObj);
             await saveCorrection(u.raw_letters, c.brand_name, c.active_ingredient);
             await updateHistoryRecord(currentResultObj);
-            showToast(`تم اعتماد ${c.brand_name} وحفظه في ذاكرة التعلم`);
+            showToast(`Confirmed ${c.brand_name} & saved to learning memory`);
           });
         });
         area.querySelectorAll('.btn-reject-cand').forEach((b) => {
@@ -1421,7 +1410,7 @@ CRITICAL RULES:
       async function saveCorrection(raw, selectedBrand, activeIngredient) {
         if (!raw || !selectedBrand) return;
         const idx = corrections.findIndex((c) => c.raw.toLowerCase() === raw.toLowerCase());
-        const entry = { id: Date.now(), raw, selectedBrand, activeIngredient: activeIngredient || '', date: new Date().toLocaleDateString('ar-EG') };
+        const entry = { id: Date.now(), raw, selectedBrand, activeIngredient: activeIngredient || '', date: new Date().toLocaleDateString('en-US') };
         if (idx >= 0) corrections[idx] = entry;
         else corrections.unshift(entry);
         if (corrections.length > 200) corrections = corrections.slice(0, 200);
@@ -1443,17 +1432,17 @@ CRITICAL RULES:
       }
 
       function renderHistoryAndCorrections() {
-        document.getElementById('correctionsCountBadge').textContent = `${corrections.length} تصحيح`;
+        document.getElementById('correctionsCountBadge').textContent = `${corrections.length} Saved`;
         const cList = document.getElementById('correctionsList');
         if (!corrections.length) {
-          cList.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">لم تعتمد أي تصحيحات بعد. أي بديل تعتمده في قراءة الروشتة سيتخزن هنا تلقائياً.</p>';
+          cList.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">No saved corrections yet. Selecting a candidate automatically stores it here.</p>';
         } else {
           cList.innerHTML = corrections.map((c) => `
             <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
               <div class="min-w-0">
-                <span class="font-mono font-bold text-slate-600 ltr">${escapeHtml(c.raw)}</span>
-                <span class="mx-1 text-teal-700 font-bold">←</span>
-                <span class="font-bold text-[#0f4c5c] ltr">${escapeHtml(c.selectedBrand)}</span>
+                <span class="font-mono font-bold text-slate-600">${escapeHtml(c.raw)}</span>
+                <span class="mx-1 text-teal-700 font-bold">→</span>
+                <span class="font-bold text-[#0f4c5c]">${escapeHtml(c.selectedBrand)}</span>
               </div>
               <button type="button" data-cid="${c.id}" class="btn-del-corr text-rose-600 hover:text-rose-800 font-bold px-1.5">✕</button>
             </div>
@@ -1469,21 +1458,21 @@ CRITICAL RULES:
 
         const hList = document.getElementById('historyList');
         if (!historyRecords.length) {
-          hList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">لا توجد روشتات محفوظة في السجل حتى الآن.</p>';
+          hList.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No prescriptions saved in history yet.</p>';
         } else {
           hList.innerHTML = historyRecords.map((h) => {
-            const spec = h.parsed?.doctor_specialty || 'روشتة';
+            const spec = h.parsed?.doctor_specialty || 'Prescription';
             const cnt = (h.parsed?.confirmed?.length || 0) + (h.parsed?.uncertain?.length || 0);
             return `
               <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                ${h.thumb ? `<img src="${h.thumb}" alt="روشتة" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" />` : ''}
+                ${h.thumb ? `<img src="${h.thumb}" alt="Prescription" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" />` : ''}
                 <div class="min-w-0 flex-1">
-                  <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(spec)} (${cnt} أصناف)</p>
-                  <p class="text-[11px] text-slate-500 ltr-block">${escapeHtml(h.model)} • ${escapeHtml(h.elapsedSec)}s</p>
+                  <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(spec)} (${cnt} items)</p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(h.model)} • ${escapeHtml(h.elapsedSec)}s</p>
                   <p class="text-[10px] text-slate-400">${escapeHtml(h.date)}</p>
                 </div>
                 <button type="button" data-hid="${h.id}" class="btn-open-hist shrink-0 bg-white border border-slate-200 hover:bg-teal-50 text-[#0f4c5c] text-xs font-bold px-2.5 py-1.5 rounded-lg">
-                  فتح
+                  Open
                 </button>
               </div>
             `;
@@ -1507,7 +1496,7 @@ CRITICAL RULES:
           settings.apiKeys = [settings.apiKey1, settings.apiKey2].filter((k) => k && k.trim());
         }
         document.getElementById('inputApiKeys').value = settings.apiKeys.join('\n');
-        document.getElementById('apiKeysCountBadge').textContent = `${settings.apiKeys.length} مفاتيح`;
+        document.getElementById('apiKeysCountBadge').textContent = `${settings.apiKeys.length} Keys`;
         document.getElementById('inputModelChain').value = (settings.models || DEFAULT_MODELS).join('\n');
         document.getElementById('selectThinkingLevel').value = settings.thinkingLevel || 'low';
         document.getElementById('inputTimeoutSec').value = settings.timeoutSec || 22;
@@ -1554,12 +1543,12 @@ CRITICAL RULES:
 
         safeSetLS('rx_agent_settings_v2', settings);
         populateSettingsUI();
-        showToast('تم حفظ الإعدادات بنجاح');
+        showToast('Settings saved successfully');
       }
 
       function copyTextToClipboard(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ النتيجة')).catch(() => fallbackCopy(text));
+          navigator.clipboard.writeText(text).then(() => showToast('Summary copied')).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
@@ -1569,13 +1558,17 @@ CRITICAL RULES:
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('تم نسخ النتيجة'); } catch (e) {}
+        try { document.execCommand('copy'); showToast('Summary copied'); } catch (e) {}
         document.body.removeChild(ta);
       }
 
       // ==================== INIT & EVENT LISTENERS ====================
       async function initApp() {
         initPwaManifest();
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
         if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
 
         const savedSettings = safeGetLS('rx_agent_settings_v2', null);
@@ -1586,7 +1579,6 @@ CRITICAL RULES:
           document.getElementById('pinLockModal').classList.remove('hidden');
         }
 
-        // Load cached IDB stores
         const cachedDrugs = await idbGet('egyptian_drugs_v1');
         if (Array.isArray(cachedDrugs) && cachedDrugs.length > 0) {
           drugDB = cachedDrugs;
@@ -1670,11 +1662,11 @@ CRITICAL RULES:
 
         // History clear
         document.getElementById('btnClearHistory').addEventListener('click', () => {
-          openConfirm('مسح السجل', 'هل تريد مسح جميع الروشتات المحفوظة في السجل؟ (ذاكرة التصحيحات ستبقى محفوظة)', async () => {
+          openConfirm('Clear History', 'Remove all saved prescription scans? (Your saved pharmacist corrections will remain intact.)', async () => {
             historyRecords = [];
             await idbSet('rx_history_v1', []);
             renderHistoryAndCorrections();
-            showToast('تم مسح السجل');
+            showToast('History cleared');
           });
         });
 
@@ -1684,11 +1676,11 @@ CRITICAL RULES:
         });
         document.getElementById('btnResetPrompt').addEventListener('click', () => {
           document.getElementById('inputSystemPrompt').value = DEFAULT_SYSTEM_PROMPT;
-          showToast('تمت استعادة البرومبت الافتراضي');
+          showToast('Restored default clinical prompt');
         });
         document.getElementById('inputApiKeys').addEventListener('input', (e) => {
           const cnt = e.target.value.split(/\r?\n/).map((k) => k.trim()).filter(Boolean).length;
-          document.getElementById('apiKeysCountBadge').textContent = `${cnt} مفاتيح`;
+          document.getElementById('apiKeysCountBadge').textContent = `${cnt} Keys`;
         });
         document.getElementById('btnSaveSettings').addEventListener('click', saveSettingsFromUI);
 
